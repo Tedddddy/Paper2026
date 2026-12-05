@@ -512,13 +512,21 @@ is at most $2^{Cl(\phi)}$ large. For an atom $C$ we denote $\hat{C} = \bigwedge_
 \end{lemma}
 
 \begin{definition}
-    Assuming some $(G,A)$
-\end{definition}
+    Assuming some $(G,A)$ and $(G', A')$ where $A$ and $A'$ are allowed respectively. We define $(G,A) R_P (G',A')$ if
+    $G R_G G'$ and $A R_L A'$.
+\end{definition} 
 
 \begin{lemma}
-    If $\psi_1 U \psi_2 \in A_i$ and $A_i$ is $G_i$-allowed, then there exists a finite path $(G_i,A_i)...(G_n,A_n)$ s.t. 
+    If $\psi_1 U \psi_2 \in A_i$ and $A_i$ is $G_i$-allowed, then there exists a finite path $(G_i,A_i)R_P...R_P(G_n,A_n)$ s.t. 
     $\psi_2 \in A_n$ and $\psi_1 \in A_j$ for all $i \leq j < n$.
+
+    \begin{proof}
+        Assume for $n \geq i$ with $(G_i,A_i)R_P...R_P(G_n,A_n)$ we have $\psi_2 \notin A_n$ or $\psi_1 \notin A_j$ for some j.
+        Let $R =\{(G,A) \mid (G_i,A_i) R_P^* (G,A)\}$
+    \end{proof}
 \end{lemma}
+
+
 
 \begin{definition}
     
