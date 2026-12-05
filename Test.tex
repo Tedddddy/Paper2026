@@ -53,6 +53,33 @@
 
 \begin{document}
 
+The following axioms are valid under step semantics: 
+\[
+    \begin{aligned}
+            &\vdash \Box \varphi \rightarrow \varphi \\
+            &\vdash \bigcirc \neg \varphi \Leftrightarrow \neg \bigcirc \phi \\
+            &\vdash \bigcirc (\varphi \rightarrow \psi) \rightarrow (\bigcirc \varphi \rightarrow \bigcirc \psi) \\
+            &\vdash \Box (\varphi \rightarrow \psi) \rightarrow (\Box \varphi \rightarrow \Box \psi) \\
+            &\vdash \Box \varphi \rightarrow \Box \bigcirc \varphi \\
+            &\vdash \Box (\varphi \rightarrow \bigcirc \varphi) \rightarrow \Box (\varphi \rightarrow \Box \varphi) \\
+            &\vdash \varphi U \psi \Leftrightarrow \psi \lor (\varphi \land \bigcirc (\varphi U \psi)) \\
+            &\vdash \varphi U \psi \rightarrow \lozenge \psi \\
+            &\vdash \langle a \rangle \varphi \rightarrow [a] \langle a \rangle \varphi \\
+            &\vdash [a] \varphi \rightarrow \langle a \rangle \varphi \\
+            &\vdash \langle a \rangle \langle b \rangle \varphi \Leftrightarrow \langle b \rangle \varphi \\
+            &\vdash \bigcirc \langle a \rangle \varphi \Leftrightarrow \langle a \rangle \bigcirc \varphi \\
+            &\vdash [a](\varphi \rightarrow \psi) \rightarrow ([a] \varphi \rightarrow [a] \psi)
+    \end{aligned}
+\]
+Let $\phi_1, ..., \phi_m$, $\psi_1,..., \psi_m$ and $\chi$ be formulas. Then the following axiom is valid for any $m \geq 1$:
+
+\[
+    \begin{aligned}
+            [(\Box (\bigvee_{i =1 }^{m} \psi_i)) \land (\Box \bigwedge_{i,l = 1}^{m} (\psi_i \land X\psi_l) \rightarrow [a] (\phi_r \rightarrow X \phi_s)) \land
+            (\Box \bigwedge_{i = 1}^{m} \phi_i \rightarrow \chi)] \Rightarrow \bigwedge_{i=1}^{m} \psi_i \rightarrow [a](\phi_r \rightarrow \Box \chi)
+    \end{aligned}
+\]
+
 
 \begin{definition}
     Let $Var$ be the set of propositional variables. Then $\phi$ is defined inductively as follows: 
@@ -70,8 +97,8 @@
         Cl(\neg \phi) &= Cl(\phi) \\
         Cl(\phi \lor \psi) &= \{\phi \lor \psi, \neg(\phi \lor \psi)\} \cup  Cl(\phi) \cup Cl(\psi) \\
         Cl(X \phi) &= \{X \phi, \neg X \phi\} \cup Cl(\phi) \\
-        Cl(\phi U \psi) &= \{\phi U \psi, \neg(\phi U \psi), \top U  \langle a \rangle \psi, \neg (\top U \langle a \rangle \psi), \top, \neg \top, \langle a \rangle \psi, \neg \langle a \rangle \psi
-        \bigcirc (\phi U \psi), \neg \bigcirc (\phi U \psi)\} \cup Cl(\phi) \cup Cl(\psi) \\
+        Cl(\phi U \psi) &= \{\phi U \psi, \neg(\phi U \psi), \langle a \rangle \phi U \psi, \neg \langle a \rangle \phi U \psi ,\top U  \langle a \rangle \psi, \neg (\top U \langle a \rangle \psi), \top, \neg \top, \langle a \rangle \psi, \neg \langle a \rangle \psi \\
+        &\bigcirc (\phi U \psi), \neg \bigcirc (\phi U \psi)\} \cup Cl(\phi) \cup Cl(\psi) \\
         Cl(\langle a \rangle \phi) &= \{\langle a \rangle \phi, \neg \langle a \rangle \phi\} \cup Cl(\phi)
     \end{aligned}
 \]
@@ -482,6 +509,15 @@ is at most $2^{Cl(\phi)}$ large. For an atom $C$ we denote $\hat{C} = \bigwedge_
         But also, $\psi \in \Gamma_{i-1}$ and $\Gamma_{i-1} \subseteq \Gamma_{i-1}'$. So $\Gamma_{i-1}' \vdash \psi$ and $\Gamma_{i-1}' \vdash \neg \psi$. Hence, a contradiction.
 
     \end{proof}
+\end{lemma}
+
+\begin{definition}
+    Assuming some $(G,A)$
+\end{definition}
+
+\begin{lemma}
+    If $\psi_1 U \psi_2 \in A_i$ and $A_i$ is $G_i$-allowed, then there exists a finite path $(G_i,A_i)...(G_n,A_n)$ s.t. 
+    $\psi_2 \in A_n$ and $\psi_1 \in A_j$ for all $i \leq j < n$.
 \end{lemma}
 
 \begin{definition}
