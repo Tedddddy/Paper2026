@@ -1,11 +1,12 @@
 # Fdb version 4
-["biber Test"] 1796509582.96494 "Test.bcf" "Test.bbl" "Test" 1796509599.36262 0
-  "Test.bcf" 1796509597 108186 cb7a0f543b491dd89072c265f5947d29 "pdflatex"
+["biber Test"] 0 "Test.bcf" "Test.bbl" "Test" 1796536668.19412 -1
+  "D:/Miktex/bibtex/bib/feupphdteses/references.bib" 1366811700 2206 985e03fb36d872d306e76cfacc160693 ""
+  "Test.bcf" 1796536667 108186 cb7a0f543b491dd89072c265f5947d29 "pdflatex"
   (generated)
   "Test.bbl"
   "Test.blg"
   (rewritten before read)
-["pdflatex"] 1796509592.61542 "d:/Paper2026/Test.tex" "Test.pdf" "Test" 1796509599.36494 0
+["pdflatex"] 1796536664.7025 "d:/Paper2026/Test.tex" "Test.pdf" "Test" 1796536668.19585 0
   "C:/Users/Maik/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1786319053 145173 af14d0f35d9a1b8dde294b96519dd408 ""
   "C:/Users/Maik/AppData/Local/MiKTeX/fonts/tfm/public/rsfs/rsfs10.tfm" 1770313344 688 37338d6ab346c2f1466b29e195316aa4 ""
   "C:/Users/Maik/AppData/Local/MiKTeX/fonts/tfm/public/rsfs/rsfs5.tfm" 1786320469 684 3a51bd4fd9600428d5264cf25f04bb9a ""
@@ -201,12 +202,12 @@
   "D:/Miktex/tex/latex/tools/calc.sty" 1748713680 10374 2ffd4f27c7f90b8a300608069537743c ""
   "D:/Miktex/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "D:/Miktex/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
-  "Test.aux" 1796509597 280 f7325963d3dc700595fa73716463e6aa "pdflatex"
-  "Test.bbl" 1796509588 486 76d65a242ec496c9b4361af646ff12cb "biber Test"
-  "Test.out" 1796509597 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "Test.run.xml" 1796509597 2311 fc0433bd7d9de9a30d9cf5613e0d296a "pdflatex"
-  "Test.tex" 1796509577 32522 b465abc4ffdaf01de62fb2a3dc54d076 ""
-  "d:/Paper2026/Test.tex" 1796509577 32522 b465abc4ffdaf01de62fb2a3dc54d076 ""
+  "Test.aux" 1796536667 280 67e3d91753758e14f601c11e12a5d1e0 "pdflatex"
+  "Test.bbl" 1796532704 486 76d65a242ec496c9b4361af646ff12cb "biber Test"
+  "Test.out" 1796536667 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "Test.run.xml" 1796536667 2311 fc0433bd7d9de9a30d9cf5613e0d296a "pdflatex"
+  "Test.tex" 1796536663 34593 65004206f2fa1f955efb7ae58be29308 ""
+  "d:/Paper2026/Test.tex" 1796536663 34593 65004206f2fa1f955efb7ae58be29308 ""
   (generated)
   "Test.aux"
   "Test.bcf"

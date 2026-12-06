@@ -76,7 +76,7 @@ Let $\phi_1, ..., \phi_m$, $\psi_1,..., \psi_m$ and $\chi$ be formulas. Then the
 \[
     \begin{aligned}
             [(\Box (\bigvee_{i =1 }^{m} \psi_i)) \land (\Box \bigwedge_{i,l = 1}^{m} (\psi_i \land X\psi_l) \rightarrow [a] (\phi_r \rightarrow X \phi_s)) \land
-            (\Box \bigwedge_{i = 1}^{m} \phi_i \rightarrow \chi)] \Rightarrow \bigwedge_{i=1}^{m} \psi_i \rightarrow [a](\phi_r \rightarrow \Box \chi)
+            ([a]\Box \bigwedge_{i = 1}^{m} \phi_i \rightarrow \chi)] \Rightarrow \bigwedge_{i=1}^{m} \psi_i \rightarrow [a](\phi_r \rightarrow \Box \chi)
     \end{aligned}
 \]
 
@@ -522,7 +522,32 @@ is at most $2^{Cl(\phi)}$ large. For an atom $C$ we denote $\hat{C} = \bigwedge_
 
     \begin{proof}
         Assume for $n \geq i$ with $(G_i,A_i)R_P...R_P(G_n,A_n)$ we have $\psi_2 \notin A_n$ or $\psi_1 \notin A_j$ for some j.
-        Let $R =\{(G,A) \mid (G_i,A_i) R_P^* (G,A)\}$
+        Let $R =\{(G,A) \mid (G_i,A_i) R_P^* (G,A)\}$. Let $\alpha_G = \bigwedge_{(G,A) \in R} \hat{A}$. \newline
+        Lets discuss our final goal. We want to derive a contradiction at the atom $G_i$. To achieve this, consider the following series of derivations:
+        
+    \[
+        \begin{array}{rll} 
+            &\vdash \hat{A_i} \rightarrow \psi_1 U \psi_2 \\
+            &\vdash \hat{A_i} \rightarrow \lozenge \psi_2 \\
+            &\vdash [a] (p \rightarrow q) \rightarrow (\langle a \rangle p \rightarrow \langle a \rangle (p \land q)) 
+            & \text{$(p \rightarrow q) \rightarrow p \rightarrow ( p \land q)$ is a tautology} \\
+            G_i &\vdash \langle a \rangle A_i 
+            &\text{Allowed definition} \\
+            G_i &\vdash [a] (\hat{A_i} \rightarrow \Box \neg \psi_2)
+            &\text{Will be proven} \\
+            G_i &\vdash [a](\hat{A_i} \rightarrow \Box \neg \psi_2) \rightarrow (\langle a \rangle \hat{A_i} \rightarrow \langle a \rangle (\hat{A_i} \land \Box \neg \psi_2)   )
+            &\text{$p = \hat{A_i}, q = \Box \neg \psi_2$} \\
+            G_i &\vdash  \langle a \rangle (\hat{A_i} \land \Box \neg \psi_2) \\
+            G_i &\vdash \langle a \rangle (\lozenge \psi_2 \land \Box \neg \psi_2)             
+        \end{array}
+    \]
+    which is a contradiction. The hard part is to show $G_i \vdash [a](\hat{A_i} \rightarrow \Box \neg \psi_2)$. The idea is to derive the premises from our axiom under the assumption that we made.
+    First let $\{G_1, G_2... G_{2^{Cl(\varphi)^+}}\}$ being some enumeration of all possible global atoms. By Propositional Logic result the following is derivable $\vdash \bigvee_{i=1}^{2^Cl(\varphi)^+} G_i$ and hence
+    $\vdash \Box \bigvee_{i=1}^{2^Cl(\varphi)^+} G_i$. Second, due to to our assumption, for any $A : (G,A) \in R$, it is the case that $\neg \psi_2 \in A$. Hence by our definition of $\alpha_{G_i}$, we can derive
+    $\vdash \bigwedge_{i=1}^{2^Cl(\varphi)} \alpha_i \rightarrow \neg \psi_2$ and hence $\vdash [a]\Box (\bigwedge_{i=1}^{2^Cl(\varphi)} \alpha_i \rightarrow \neg \psi_2)$. 
+
+
+
     \end{proof}
 \end{lemma}
 
