@@ -445,7 +445,24 @@ is at most $2^{Cl(\phi)}$ large. For an atom $C$ we denote $\hat{C} = \bigwedge_
 
 \begin{definition}
     Let $G_i$ be some global atom. We say an atom A (that is in $T_a) $ is $G_i$-allowed if for any $\psi \in 
-    Bool(Cl(\phi))$ we have: $G_i \vdash [a] \psi $  then $A_i \vdash \psi$
+    Bool(Cl(\phi))$ we have: $G_i \vdash [a] \psi $  then $A_i \vdash \psi$. \newline \newline Note: That definition it is equivalent to 
+    $A$ is $G_i$-allowed iff $G_i \vdash \langle a \rangle A$. 
+    \begin{proof}
+        $\implies$: Assume $G_i \vdash [a] \neg \hat{A}$. By allowedness, this would mean $A \vdash \neg \hat{A}$. Hence $G_i \vdash \neg [a] \neg \hat{A_i}$ which is the same as 
+        $G_i \vdash \langle a \rangle \hat{A}$. \newline 
+        $\Leftarrow$: Assume $G_i \vdash \langle a \rangle \hat{A}$ and $G_i \vdash [a] \psi$ for some $\psi \in Bool(Cl(\varphi))$. Further assume $A_i \nvdash \psi$. By boolean completeness, that means $A_i \vdash \neg \psi$.
+        Then we have: 
+
+        \[
+        \begin{array}{rll}
+            &\vdash \hat{A_i} \rightarrow \neg \psi \\
+            &\vdash [a](\hat{A_i} \rightarrow \neg \psi) \\
+            &\vdash \langle a \rangle \hat{A_i} \rightarrow \langle a \rangle \neg \psi_2 \\
+            G_i &\vdash \langle a \rangle \neg \psi
+        \end{array}
+        \]
+
+    \end{proof}
 \end{definition}
 
 
@@ -544,8 +561,30 @@ is at most $2^{Cl(\phi)}$ large. For an atom $C$ we denote $\hat{C} = \bigwedge_
     which is a contradiction. The hard part is to show $G_i \vdash [a](\hat{A_i} \rightarrow \Box \neg \psi_2)$. The idea is to derive the premises from our axiom under the assumption that we made.
     First let $\{G_1, G_2... G_{2^{Cl(\varphi)^+}}\}$ being some enumeration of all possible global atoms. By Propositional Logic result the following is derivable $\vdash \bigvee_{i=1}^{2^Cl(\varphi)^+} G_i$ and hence
     $\vdash \Box \bigvee_{i=1}^{2^Cl(\varphi)^+} G_i$. Second, due to to our assumption, for any $A : (G,A) \in R$, it is the case that $\neg \psi_2 \in A$. Hence by our definition of $\alpha_{G_i}$, we can derive
-    $\vdash \bigwedge_{i=1}^{2^Cl(\varphi)} \alpha_i \rightarrow \neg \psi_2$ and hence $\vdash [a]\Box (\bigwedge_{i=1}^{2^Cl(\varphi)} \alpha_i \rightarrow \neg \psi_2)$. 
+    $\vdash \bigwedge_{i=1}^{2^Cl(\varphi)} \alpha_i \rightarrow \neg \psi_2$ and hence $\vdash [a]\Box (\bigwedge_{i=1}^{2^Cl(\varphi)} \alpha_i \rightarrow \neg \psi_2)$. For the last premise, we assume 
+    some atom $G,G'$ with $G R_G G'$ and $(G,A) \in R$ for some $G$-allowed atom A. Consider the following derivations:
+        
+        \[
+        \begin{array}{rll} 
+            &\vdash \hat{A} \rightarrow \bigcirc ( \bigvee_{A R_L B} \hat{B}) 
+            &\text{ Lemma 13} \\
+            &\vdash [a] (\hat{A} \rightarrow \bigcirc ( \bigvee_{A R_L B} \hat{B})) \\
+            &\vdash [a] \hat{A} \rightarrow [a] \bigcirc ( \bigvee_{A R_L B} \hat{B}) \\
+            &\vdash \hat{G'} \rightarrow \bigwedge_{\text{B is not G'-allowed}} [a] \neg \hat{B}
+            &\text{By the definition of allowed} \\
+            &\vdash \hat{G'} \rightarrow [a] \bigwedge_{\text{B is not G'-allowed}} \neg \hat{B} \\
+            &\vdash \bigcirc \hat{G'} \rightarrow \bigcirc [a] \bigwedge_{\text{B is not G'-allowed}} \neg \hat{B} \\
+            &\vdash \bigcirc \hat{G'} \rightarrow  [a] \bigcirc \bigwedge_{\text{B is not G'-allowed}}  \neg \hat{B} \\
+            &\vdash \bigcirc \hat{G'} \rightarrow [a]( \hat{A} \rightarrow \bigcirc \alpha_{G'}) 
+            &\text{Combining 2 and 7} \\
+            &\vdash \bigcirc \hat{G} \rightarrow \bigwedge_{A:(G,A)\in R} [a](\hat{A} \rightarrow \bigcirc \alpha_{G'}) 
+            &\vdash \text{A was arbitrary atom s.t. (G,A) $\in$ R} \\
+            &\vdash \bigcirc \hat{G} \rightarrow [a] \bigwedge_{A:(G,A)\in R}(\hat{A} \rightarrow \bigcirc \alpha_{G'}) \\
+            &\vdash \bigcirc \hat{G} \rightarrow [a](\alpha_G \rightarrow \bigcirc \alpha_{G'})
+            
 
+        \end{array}
+        \]
 
 
     \end{proof}
