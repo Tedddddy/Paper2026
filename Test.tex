@@ -53,37 +53,72 @@
 
 \begin{document}
 
-The following axioms are valid under step semantics: 
+\subsection*{The Future Axiom Schemes}
+
+The following eight axiom schemes deal with the future operators.
+
 \[
-    \begin{aligned}
-            &\vdash \Box \varphi \rightarrow \varphi \\
-            &\vdash \bigcirc \neg \varphi \Leftrightarrow \neg \bigcirc \phi \\
-            &\vdash \bigcirc (\varphi \rightarrow \psi) \rightarrow (\bigcirc \varphi \rightarrow \bigcirc \psi) \\
-            &\vdash \Box (\varphi \rightarrow \psi) \rightarrow (\Box \varphi \rightarrow \Box \psi) \\
-            &\vdash \Box \varphi \rightarrow \Box \bigcirc \varphi \\
-            &\vdash \Box (\varphi \rightarrow \bigcirc \varphi) \rightarrow \Box (\varphi \rightarrow \Box \varphi) \\
-            &\vdash \varphi U \psi \Leftrightarrow \psi \lor (\varphi \land \bigcirc (\varphi U \psi)) \\
-            &\vdash \varphi U \psi \rightarrow \lozenge \psi \\
-            &\vdash \langle a \rangle \varphi \rightarrow [a] \langle a \rangle \varphi \\
-            &\vdash [a] \varphi \rightarrow \langle a \rangle \varphi \\
-            &\vdash \langle a \rangle \langle b \rangle \varphi \Leftrightarrow \langle b \rangle \varphi \\
-            &\vdash \bigcirc \langle a \rangle \varphi \Leftrightarrow \langle a \rangle \bigcirc \varphi \\
-            &\vdash [a](\varphi \rightarrow \psi) \rightarrow ([a] \varphi \rightarrow [a] \psi)
-    \end{aligned}
+\begin{aligned}
+\text{F0.}\quad &\vdash \Box \varphi \rightarrow \varphi \\
+\text{F1.}\quad &\vdash \bigcirc \neg \varphi 
+    \leftrightarrow \neg \bigcirc \varphi \\
+\text{F2.}\quad &\vdash \bigcirc(\varphi \rightarrow \psi)
+    \rightarrow (\bigcirc \varphi \rightarrow \bigcirc \psi) \\
+\text{F3.}\quad &\vdash \Box(\varphi \rightarrow \psi)
+    \rightarrow (\Box \varphi \rightarrow \Box \psi) \\
+\text{F4.}\quad &\vdash \Box \varphi \rightarrow \Box \bigcirc \varphi \\
+\text{F5.}\quad &\vdash \Box(\varphi \rightarrow \bigcirc \varphi)
+    \rightarrow \Box(\varphi \rightarrow \Box \varphi) \\
+\text{F6.}\quad &\vdash \varphi U \psi
+    \leftrightarrow \psi \lor 
+    (\varphi \land \bigcirc(\varphi U \psi)) \\
+\text{F7.}\quad &\vdash \varphi U \psi \rightarrow \lozenge \psi
+\end{aligned}
 \]
+
+\subsection*{The Standpoint Axiom Schemes}
+
+The following five axiom schemes deal with the standpoint
+operators under step semantics.
+
+\[
+\begin{aligned}
+\text{S0.}\quad &\vdash \langle a \rangle \varphi
+    \rightarrow [a]\langle a \rangle \varphi \\
+\text{S1.}\quad &\vdash [a]\varphi
+    \rightarrow \langle a \rangle \varphi \\
+\text{S2.}\quad &\vdash \langle a \rangle \langle b \rangle \varphi
+    \leftrightarrow \langle b \rangle \varphi \\
+\text{S3.}\quad &\vdash \bigcirc \langle a \rangle \varphi
+    \leftrightarrow \langle a \rangle \bigcirc \varphi \\
+\text{S4.}\quad &\vdash [a](\varphi \rightarrow \psi)
+    \rightarrow ([a]\varphi \rightarrow [a]\psi)
+\end{aligned}
+\]
+
+
 Let $\phi_1, ..., \phi_m$, $\psi_1,..., \psi_m$ and $\chi$ be formulas. Then the following axiom is valid for any $m \geq 1$:
 
 \[
-    \begin{aligned}
-            [(\Box (\bigvee_{i =1 }^{m} \psi_i)) \land (\Box \bigwedge_{i,l = 1}^{m} (\psi_i \land X\psi_l) \rightarrow [a] (\phi_r \rightarrow X \phi_s)) \land
-            ([a]\Box \bigwedge_{i = 1}^{m} \phi_i \rightarrow \chi)] \Rightarrow \bigwedge_{i=1}^{m} \psi_i \rightarrow [a](\phi_r \rightarrow \Box \chi)
-    \end{aligned}
+\begin{aligned}
+\Biggl[
+    &\Box \left(\bigvee_{i=1}^{m} \psi_i\right) \\
+    {}\land{}&
+    \Box \Biggl(
+    \bigwedge_{i,l=1}^{m}
+    \Bigl((\psi_i \land X\psi_l)
+    \rightarrow [a](\phi_i \rightarrow X\phi_l)\Bigr)
+\Biggr) \\
+    {}\land{}&
+[a]\Box \Biggl(
+    \bigwedge_{i=1}^{m}(\phi_i \rightarrow \chi)
+\Biggr)
+\Biggr] \\
+&\rightarrow
+\bigwedge_{i=1}^{m}
+\Bigl(\psi_i \rightarrow [a](\phi_i \rightarrow \Box\chi)\Bigr)
+\end{aligned}
 \]
-
-\begin{proof}
-    To see that, pick some arbitrary model transistion system $T$ We will show $T \Vdash \psi_i \rightarrow[a] (\phi_r \rightarrow \Box \chi)$.
-    Pick some trace $\sigma \in T$.
-\end{proof}
 
 
 \begin{definition}
@@ -127,19 +162,6 @@ $Cl(\varphi)^+ = Cl(\varphi) \cup \bigcup_{C \in C_L}\{\hat{C}, \neg \hat{C}, [a
 \end{definition}
 
 
-
-\begin{definition}
-
-\end{definition}
-
-\begin{lemma}
-    Assume $A_i \vdash \psi$ For some $\psi \in Cl(\phi)$. Then $\psi \in A_i$.
-
-    \begin{proof}
-        Assume $\psi \notin A_i$. That means $\psi \in A_i$. But then $A_i \vdash \psi$ and $A_i \vdash \neg \psi$ which is a contradiction.
-    \end{proof}
-\end{lemma}
-
 \begin{definition}
     We say two atoms $A,B$ are in relation $R_L (A R_L B)$ iff
 
@@ -154,18 +176,17 @@ $Cl(\varphi)^+ = Cl(\varphi) \cup \bigcup_{C \in C_L}\{\hat{C}, \neg \hat{C}, [a
    \text{ then } \psi_1 U \psi_2 \in A.
 \end{aligned}
 \]
-Additionally, we define a global relation $A R_G B$ with the same definition and where $\bigcirc \psi, \psi_1 U \psi_2 \in Cl(\varphi)^+$
+Analogously, we define the global successor relation \(R_G\) on atoms over \(Cl^+(\varphi)\) by replacing \(Cl(\varphi)\) with \(Cl^+(\varphi)\) in the above conditions.
 \end{definition}
 
 \begin{lemma}
 
-For any atom $A$ there exists an atom $B$ s.t. $A R_x B$.
+For any global atom $A$ there exists an global atom $B$ s.t. $A R_G B$.
 
 \begin{proof}
-    Assume $A$ is an atom. Then we define $B'$ as follows: 
+    Assume $A$ is a global atom. Then we define $B'$ as follows: 
     \[
-        B' = \{ \phi \mid X \phi \in A\} \cup \{ \neg \phi \mid \neg X \phi \in A\} \cup \{\psi_1 U \psi_2 \mid \psi_1 U \psi_2, \neg \psi_2 \in A\}
-        \cup \{   \neg(\psi_1 U \psi_2) \mid \neg(\psi_1 U \psi_2), \psi_1 \in A  \}
+        B' = \{ \phi \mid \bigcirc \phi \in A\} \cup \{ \neg \phi \mid \neg \bigcirc \phi \in A\}
     \] 
 
     Now we show that $B$ is consistent. Assume it is not. Then there exists $\alpha_1,..., \alpha_n$ s.t.
@@ -450,7 +471,24 @@ is at most $2^{Cl(\phi)}$ large. For an atom $C$ we denote $\hat{C} = \bigwedge_
 
 \begin{definition}
     Let $G_i$ be some global atom. We say an atom A (that is in $T_a) $ is $G_i$-allowed if for any $\psi \in 
-    Bool(Cl(\phi))$ we have: $G_i \vdash [a] \psi $  then $A_i \vdash \psi$
+    Bool(Cl(\phi))$ we have: $G_i \vdash [a] \psi $  then $A_i \vdash \psi$. \newline \newline Note: That definition it is equivalent to 
+    $A$ is $G_i$-allowed iff $G_i \vdash \langle a \rangle A$. 
+    \begin{proof}
+        $\implies$: Assume $G_i \vdash [a] \neg \hat{A}$. By allowedness, this would mean $A \vdash \neg \hat{A}$. Hence $G_i \vdash \neg [a] \neg \hat{A_i}$ which is the same as 
+        $G_i \vdash \langle a \rangle \hat{A}$. \newline 
+        $\Leftarrow$: Assume $G_i \vdash \langle a \rangle \hat{A}$ and $G_i \vdash [a] \psi$ for some $\psi \in Bool(Cl(\varphi))$. Further assume $A_i \nvdash \psi$. By boolean completeness, that means $A_i \vdash \neg \psi$.
+        Then we have: 
+
+        \[
+        \begin{array}{rll}
+            &\vdash \hat{A_i} \rightarrow \neg \psi \\
+            &\vdash [a](\hat{A_i} \rightarrow \neg \psi) \\
+            &\vdash \langle a \rangle \hat{A_i} \rightarrow \langle a \rangle \neg \psi_2 \\
+            G_i &\vdash \langle a \rangle \neg \psi
+        \end{array}
+        \]
+
+    \end{proof}
 \end{definition}
 
 
@@ -508,8 +546,8 @@ is at most $2^{Cl(\phi)}$ large. For an atom $C$ we denote $\hat{C} = \bigwedge_
         
         By Lindenbaum, we extend $\Gamma_{i-1}$ to an maximal consistent set say $\Gamma_{i-1}'$. Then our local atom $A_{i-1}$ is defined as 
         $A_{i-1} = \Gamma_{i-1}' \cap Cl(\varphi)$. Next we show $A_{i-1} R_L A_i$. The $\bigcirc \psi \in Cl(\varphi)$ is obvious. Assume $\psi_1 U \psi_2 \in A_{i-1}$. By the unraveling of until, we have
-        $A_{i-1} \vdash \psi_1 \land \bigcirc (\psi_1 U \psi_2)$. Because $\psi_1 U \psi_2 \in Cl(\varphi)$, it must be the case that $\psi_1 U \psi_2 \in A_i$. Last, if $\psi_1 U \psi_2 \in A_{i-1}$ and $\psi_1 \in A_i$, then
-        by the fact that $\bigcirc \psi_1 U \psi_2  \in Cl(\varphi)$, it follows $\bigcirc \psi_1 U \psi_2 \in A_{i-1}$. Hence $\psi_1 U \psi_2 \in A$. \newline 
+        $A_{i-1} \vdash \psi_1 \land \bigcirc (\psi_1 U \psi_2)$. Because $\psi_1 U \psi_2 \in Cl(\varphi)$, it must be the case that $\psi_1 U \psi_2 \in A_i$. Last, if $\psi_1 U \psi_2 \in A_{i}$ and $\psi_1 \in A_{i-1}$, then
+        by the fact that $\bigcirc \psi_1 U \psi_2  \in Cl(\varphi)$, it follows $\bigcirc \psi_1 U \psi_2 \in A_{i-1}$. Hence $\psi_1 U \psi_2 \in A_{i-1}$. \newline 
         $A_{i-1}$ is also $G_{i-1}$-allowed. Assume $G_{i-1} \vdash \psi \in Bool(Cl(\varphi))$. Assume, $A_{i-1} \nvdash \psi$. That means $A_{i-1} \vdash \neg \psi$. But $A_{i-1} \subseteq \Gamma_{i-1}'$, so $\Gamma_{i-1} \vdash \neg \psi$.
         But also, $\psi \in \Gamma_{i-1}$ and $\Gamma_{i-1} \subseteq \Gamma_{i-1}'$. So $\Gamma_{i-1}' \vdash \psi$ and $\Gamma_{i-1}' \vdash \neg \psi$. Hence, a contradiction.
 
@@ -527,7 +565,7 @@ is at most $2^{Cl(\phi)}$ large. For an atom $C$ we denote $\hat{C} = \bigwedge_
 
     \begin{proof}
         Assume for $n \geq i$ with $(G_i,A_i)R_P...R_P(G_n,A_n)$ we have $\psi_2 \notin A_n$ or $\psi_1 \notin A_j$ for some j.
-        Let $R =\{(G,A) \mid (G_i,A_i) R_P^* (G,A)\}$. Let $\alpha_G = \bigwedge_{(G,A) \in R} \hat{A}$. \newline
+        Let $R =\{(G,A) \mid (G_i,A_i) R_P^* (G,A)\}$. Let $\alpha_G = \bigvee_{(G,A) \in R} \hat{A}$. \newline
         Lets discuss our final goal. We want to derive a contradiction at the atom $G_i$. To achieve this, consider the following series of derivations:
         
     \[
@@ -536,23 +574,53 @@ is at most $2^{Cl(\phi)}$ large. For an atom $C$ we denote $\hat{C} = \bigwedge_
             &\vdash \hat{A_i} \rightarrow \lozenge \psi_2 \\
             &\vdash [a] (p \rightarrow q) \rightarrow (\langle a \rangle p \rightarrow \langle a \rangle (p \land q)) 
             & \text{$(p \rightarrow q) \rightarrow p \rightarrow ( p \land q)$ is a tautology} \\
-            G_i &\vdash \langle a \rangle A_i 
+            &\vdash \hat{G_i} \rightarrow \langle a \rangle A_i 
             &\text{Allowed definition} \\
-            G_i &\vdash [a] (\hat{A_i} \rightarrow \Box \neg \psi_2)
+            &\vdash \hat{G_i} \rightarrow[a] (\hat{A_i} \rightarrow \Box \neg \psi_2)
             &\text{Will be proven} \\
-            G_i &\vdash [a](\hat{A_i} \rightarrow \Box \neg \psi_2) \rightarrow (\langle a \rangle \hat{A_i} \rightarrow \langle a \rangle (\hat{A_i} \land \Box \neg \psi_2)   )
+            &\vdash \hat{G_i}\rightarrow [a](\hat{A_i} \rightarrow \Box \neg \psi_2) \rightarrow (\langle a \rangle \hat{A_i} \rightarrow \langle a \rangle (\hat{A_i} \land \Box \neg \psi_2)   )
             &\text{$p = \hat{A_i}, q = \Box \neg \psi_2$} \\
-            G_i &\vdash  \langle a \rangle (\hat{A_i} \land \Box \neg \psi_2) \\
-            G_i &\vdash \langle a \rangle (\lozenge \psi_2 \land \Box \neg \psi_2)             
+            &\vdash \hat{G_i} \rightarrow \langle a \rangle (\hat{A_i} \land \Box \neg \psi_2) \\
+            &\vdash \hat{G_i} \rightarrow\langle a \rangle (\lozenge \psi_2 \land \Box \neg \psi_2)             
         \end{array}
     \]
     which is a contradiction. The hard part is to show $G_i \vdash [a](\hat{A_i} \rightarrow \Box \neg \psi_2)$. The idea is to derive the premises from our axiom under the assumption that we made.
     First let $\{G_1, G_2... G_{2^{Cl(\varphi)^+}}\}$ being some enumeration of all possible global atoms. By Propositional Logic result the following is derivable $\vdash \bigvee_{i=1}^{2^Cl(\varphi)^+} G_i$ and hence
-    $\vdash \Box \bigvee_{i=1}^{2^Cl(\varphi)^+} G_i$. Second, due to to our assumption, for any $A : (G,A) \in R$, it is the case that $\neg \psi_2 \in A$. Hence by our definition of $\alpha_{G_i}$, we can derive
-    $\vdash \bigwedge_{i=1}^{2^Cl(\varphi)} \alpha_i \rightarrow \neg \psi_2$ and hence $\vdash [a]\Box (\bigwedge_{i=1}^{2^Cl(\varphi)} \alpha_i \rightarrow \neg \psi_2)$. 
+    $\vdash \Box \bigvee_{i=1}^{2^{Cl(\varphi)^+}} G_i$. Second, due to to our assumption, for any $A : (G,A) \in R$, it is the case that $\neg \psi_2 \in A$. Hence by our definition of $\alpha_{G_i}$, we can derive
+    $\vdash \bigwedge_{i=1}^{2^{Cl(\varphi)}} \alpha_i \rightarrow \neg \psi_2$ and hence $\vdash [a]\Box (\bigwedge_{i=1}^{2^Cl(\varphi)} \alpha_i \rightarrow \neg \psi_2)$. For the last premise, we assume 
+    some atom $G,G'$ with $G R_G G'$ and $(G,A) \in R$ for some $G$-allowed atom A. First note that if $(G,G')\notin R_G$, then
+    by Lemma 13 we can derive $\neg(G \land X G')$. Hence, by the tautology $\neg p \rightarrow (p \rightarrow q)$ the formula follows.
+    Second, if there is no atom $A$ s.t. $(G,A) \in R$, then $\alpha_G = \bot$. Hence, we can freely derive
+    $\vdash \alpha_G \rightarrow X \alpha{G'}$ which arised from $\bot \rightarrow \chi$. The formula follows again. Now consider the following derivations:
+        
+        \[
+        \begin{array}{rll} 
+            &\vdash \hat{A} \rightarrow \bigcirc ( \bigvee_{A R_L B} \hat{B}) 
+            &\text{ Lemma 13} \\
+            &\vdash [a] (\hat{A} \rightarrow \bigcirc ( \bigvee_{A R_L B} \hat{B})) \\
+            &\vdash [a] \hat{A} \rightarrow [a] \bigcirc ( \bigvee_{A R_L B} \hat{B}) \\
+            &\vdash \hat{G'} \rightarrow \bigwedge_{\text{B is not G'-allowed}} [a] \neg \hat{B}
+            &\text{By the definition of allowed} \\
+            &\vdash \hat{G'} \rightarrow [a] \bigwedge_{\text{B is not G'-allowed}} \neg \hat{B} \\
+            &\vdash \bigcirc \hat{G'} \rightarrow \bigcirc [a] \bigwedge_{\text{B is not G'-allowed}} \neg \hat{B} \\
+            &\vdash \bigcirc \hat{G'} \rightarrow  [a] \bigcirc \bigwedge_{\text{B is not G'-allowed}}  \neg \hat{B} \\
+            &\vdash \bigcirc \hat{G'} \rightarrow [a]( \hat{A} \rightarrow \bigcirc \alpha_{G'}) 
+            &\text{Combining 2 and 7} \\
+            &\vdash \bigcirc \hat{G'} \rightarrow \bigwedge_{A:(G,A)\in R} [a](\hat{A} \rightarrow \bigcirc \alpha_{G'}) 
+            &\vdash \text{A was arbitrary atom s.t. (G,A) $\in$ R} \\
+            &\vdash \bigcirc \hat{G'} \rightarrow [a] \bigwedge_{A:(G,A)\in R}(\hat{A} \rightarrow \bigcirc \alpha_{G'}) \\
+            &\vdash \bigcirc \hat{G'} \rightarrow [a](\alpha_G \rightarrow \bigcirc \alpha_{G'}) \\
+            &\vdash (\bigcirc \hat{G'}\land \hat{G}) \rightarrow [a](\alpha_G \rightarrow \bigcirc \alpha_{G'}) 
+            
 
+        \end{array}
+        \]
 
-
+        As $G, G'$ were arbitrary, we conclude $\vdash \bigwedge_{i,l = 1}^{2^{Cl(\varphi)}} (\bigcirc G_i \land G_j) \rightarrow [a] (\alpha_{G_i} \rightarrow \alpha_{G_j}) $
+        and hence by necessitation $\vdash \Box \bigwedge_{i,l = 1}^{2^{Cl(\varphi)}} (\bigcirc G_i \land G_j) \rightarrow [a] (\alpha_{G_i} \rightarrow \alpha_{G_j})$.
+        By our axiom, we conclude $\vdash \bigwedge_{k = 1}^{2^{Cl(\varphi)}} G_k \rightarrow [a](\alpha_k \rightarrow \Box \neg \psi_2)$.
+        As by assumption $A_i$ is $G_i$-allowed s.t. $(G,A) \in R$, we have $\vdash \hat{A_i} \rightarrow \alpha_{G_i}$. That means $\vdash G_i \rightarrow [a](\hat{A_i} \rightarrow \Box \neg \psi_2)$
+        
     \end{proof}
 \end{lemma}
 
