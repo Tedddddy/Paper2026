@@ -1,9 +1,9 @@
 [0] Config.pm:307> INFO - This is Biber 2.17
-[0] Config.pm:310> INFO - Logfile is 'Test.blg'
-[47] biber:340> INFO - === Di Dez  8, 2026, 01:06:37
-[56] Biber.pm:418> INFO - Reading 'Test.bcf'
-[95] Biber.pm:972> INFO - Found 0 citekeys in bib section 0
-[103] bbl.pm:654> INFO - Writing 'Test.bbl' with encoding 'UTF-8'
-[103] bbl.pm:757> INFO - Output to Test.bbl
-[103] Biber.pm:130> WARN - The file 'Test.bcf' does not contain any citations!
-[103] Biber.pm:132> INFO - WARNINGS: 1
+[1] Config.pm:310> INFO - Logfile is 'Test.blg'
+[148] biber:340> INFO - === Sa Jan  2, 2027, 17:33:21
+[172] Biber.pm:418> INFO - Reading 'Test.bcf'
+[299] Biber.pm:972> INFO - Found 0 citekeys in bib section 0
+[322] bbl.pm:654> INFO - Writing 'Test.bbl' with encoding 'UTF-8'
+[322] bbl.pm:757> INFO - Output to Test.bbl
+[322] Biber.pm:130> WARN - The file 'Test.bcf' does not contain any citations!
+[322] Biber.pm:132> INFO - WARNINGS: 1

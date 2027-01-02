@@ -115,8 +115,20 @@ Let $\phi_1, ..., \phi_m$, $\psi_1,..., \psi_m$ and $\chi$ be formulas. Then the
 \Biggr)
 \Biggr] \\
 &\rightarrow
-\bigwedge_{i=1}^{m}
+\bigwedge_{i=1}^{m}\langle a \rangle \varphi
+\rightarrow [a]\langle a \rangle \varphi
 \Bigl(\psi_i \rightarrow [a](\phi_i \rightarrow \Box\chi)\Bigr)
+\end{aligned}
+\]
+
+\subsection*{Theorems and Rules}
+
+\[
+\begin{aligned}
+\text{T0.}\quad &\vdash \bigcirc(\phi \land \psi) \leftrightarrow (\bigcirc\phi \land \bigcirc\psi) \\
+\text{T1.}\quad &\vdash \Box \phi \rightarrow \Box (\psi \rightarrow \phi) \\
+\text{TRNS.}\quad &\vdash ((\phi \rightarrow \chi) \land (\chi \rightarrow \psi)) \rightarrow (\phi \rightarrow \chi) \\
+\text{T2.}\quad &\vdash [a](\phi \land \psi) \leftrightarrow ([a]\phi \land [a]\psi)
 \end{aligned}
 \]
 
@@ -186,68 +198,24 @@ For any global atom $A$ there exists an global atom $B$ s.t. $A R_G B$.
 \begin{proof}
     Assume $A$ is a global atom. Then we define $B'$ as follows: 
     \[
-        B' = \{ \phi \mid \bigcirc \phi \in A\} \cup \{ \neg \phi \mid \neg \bigcirc \phi \in A\}
+        B' = \{ \phi \mid \bigcirc \phi \in A\} \cup \{ \neg \phi \mid \neg \bigcirc \phi \in A\}   
     \] 
 
-    Now we show that $B$ is consistent. Assume it is not. Then there exists $\alpha_1,..., \alpha_n$ s.t.
-    $B \vdash \alpha_1 \land \alpha_2 ... \land \alpha_n \rightarrow \bot$. 
-    Let's define $\hat{B} = \bigwedge B$. It follows:
+    Now we show that $B$ is consistent. Assume it is not. Then $\hat{B'} \vdash \bot$ 
+    where $\hat{B'} = \bigwedge B'$. It follows:
     \[
         \begin{array}{rll} 
-            & \vdash \hat{B} \land \alpha_1 \land ... \land\alpha_n  \rightarrow \bot \\
-            & \vdash X(\hat{B} \land \alpha_1 \land ... \land\alpha_n  \rightarrow \bot )
-            & \text{By X-necessitation} \\
-            & \vdash X(\hat{B} \land \alpha_1 \land ... \land\alpha_n ) \rightarrow X \bot
+            & \vdash \hat{B'} \rightarrow \bot \\
+            & \vdash \bigcirc(\hat{B'} \rightarrow \bot )
+            & \text{By $\bigcirc$-necessitation} \\
+            & \vdash \bigcirc\hat{B'} \rightarrow \bigcirc \bot
             & \text{F2} \\
-            & \vdash X(\hat{B}) \land X\alpha_1 \land ... \land X\alpha_n \rightarrow X \bot \\
+            & \vdash \bigcirc \bot \rightarrow \bot \\
         \end{array}
     \]
 
-    Assume, $a_i = \phi$. Then by definition we have $A \vdash Xa_i$. If $a_i = \neg \phi$, then
-    we can use F1 to obtain $A \vdash X \neg \phi$. If $a_i = \psi_1 U \psi_2$ then 
-    by definition, $\psi_1 U \psi_2 \in A$ and $\neg \psi_2 \in A$. Consider the following proof steps:
-
-       \[
-        \begin{array}{rll} 
-            & A \vdash \neg \psi_2 \\
-            & A \vdash \psi_1 U \psi_2 \\
-            & A \vdash \psi_1 U \psi_2 \land \neg \psi_2 \\
-            & A \vdash \psi_1 U \psi_2 \land \neg \psi_2 \rightarrow (\psi_2 \lor (\psi_1 \land X ( \psi_1 U \psi_2 ))) \land \neg \psi_2 
-            & \text{Unfolding U} \\
-            & A \vdash  \psi_1 U \psi_2 \land \neg \psi_2 \rightarrow (\psi_1 \land X(\psi_1 U \psi_2))
-            & \text{distributivity and other rules} \\
-            & A \vdash \psi_1 \land X(\psi_1 U \psi_2) \\
-            & A \vdash X(\psi_1 U \psi_2).
-
-        \end{array}
-        \]
-
-        Hence, $A \vdash Xa_i$. If $a_i = \neg (\psi_1 U \psi_2)$, then by
-        definition, $\neg(\psi_1 U \psi_2), \psi_1 \in A.$ Our goal is to derive
-        $A \vdash \neg(\psi_1 U \psi_2) \land \psi_1 \rightarrow X \neg (\psi_1 U \psi_2)$.
-
-        \[
-        \begin{array}{rll} 
-                & A \vdash \neg(\psi_1 U \psi_2) \land \psi_1 \\
-                & A \vdash \neg(\psi_2 \lor (\psi_1 \land X(\psi_1 U \psi_2))) \land \psi_1
-                & \text{Unfolding U} \\
-                & A \vdash \neg \psi_2 \land (\neg \psi_1 \lor \neg X(\psi_1 U \psi_2)) \land \psi_1 \\
-                & A \vdash \neg \psi_1 \lor \neg X(\psi_1 U \psi_2) \\
-                & \neg X (\psi_1 U \psi_2) 
-                & \text{$\psi_1$ is derivable} \\
-                & A \vdash X \neg (\psi_1 U \psi_2) 
-                & \text{F1}
-
-        \end{array}
-        \]
-
-        
-        By similar argument, we can conclude $A \vdash X\hat{B}$. So it follows 
-        \[
-            A \vdash X\bot
-        \] 
-        Because $X \bot \rightarrow \bot$ is a tautology, we conclude $A \vdash \bot$ which is a contradiction. 
-        Now, by the Extension Lemma, we can extend $B'$ to an atom $B$. It is easy to check, that $A R_x B$.
+        It is easy to see that $A \vdash \bigcirc \hat{B}$. Hence $A \vdash \bot$. By Lindenbaum's Lemma we can extend $B'$ into 
+        a maximal consistent set $\Gamma$. Then we obtain our global atom $B = \Gamma \cap Cl(\varphi)^+$
         
 
 \end{proof}
@@ -255,37 +223,13 @@ For any global atom $A$ there exists an global atom $B$ s.t. $A R_G B$.
 \end{lemma}
 
 \begin{lemma}
-    Let $\Gamma = \{\phi\}'$ be a consistent set of formulas. Then $\Gamma'$ can be extended to an atom.
-
-    \begin{proof}
-        Let $n = |CL(\phi)|$ and consider the enumeration $\psi_1, \psi_2,..., \psi_n$ of $CL(\phi)$.
-        We define $\Gamma_0 = \{\phi\} $ and then inductively \[
-\Gamma_{n+1} :=
-\begin{cases}
-    \Gamma_{n} \cup \psi_{n+1},  & \text{if } \Gamma_{n} \cup \psi_{n+1} \text{ is consistent}, \\
-    \Gamma_{n} \cup \neg \psi_{n+1}, & \text{else }.
-\end{cases}
-\]
-Then $\Gamma^+ = \bigcup_{n}^{} \Gamma_n$ is our atom. Idea: Show for each $\Gamma_n$ is consistent for each $n$.
-
-
-    \end{proof}
-\end{lemma}
-
-\begin{lemma}
-    Assume $\psi_1 U \psi_2 \in G_i$. Then there is an $n \in \mathbb{N}$ with $G_i R_x G_{i+1} R_x ...R_x G_n$ s.t.
+    Assume $\psi_1 U \psi_2 \in G_i$ where $G_i$ is some global atom. Then there is an $n \in \mathbb{N}$ with $G_i R_G G_{i+1} R_G ...R_G G_n$ s.t.
     $\psi_2 \in G_n $ and $for \, all  \,i \leq j < n: \psi_1 \in G_j$.
 \end{lemma}
 
-
-\begin{lemma}
-    Assume the atom $A_0$. Then there exists an infinite fulfilling path that extends $A_0$, i.e.
-    there is some path $A_0A_1...$ with $A_i R_x A_{i+1}$ for all $i \in \mathbb{N}$ s.t.
-    for any $\psi_1 U \psi_2 \in A_i: $ there exists an $j \geq i $ s.t. $\psi_2 \in A_j$ and for all $i \leq k < j \, \psi_1 \in A_k$ 
-\end{lemma}
-
-Before proving that Lemma, we will prove some other useful lemmas. For that, let $\mathcal{C}$ be the set of all possible atoms. Note: this set 
-is at most $2^{Cl(\phi)}$ large. For an atom $C$ we denote $\hat{C} = \bigwedge_{\psi \in C} \psi$.
+Before proving that Theorem, we will prove some auxillary lemmas.
+ For that, let $\mathcal{C}$ be the set of all possible global atoms. Note this set 
+is bounded by $2^{Cl(\phi)^+}$. For an atom $C$ we denote $\hat{C} = \bigwedge_{\psi \in C} \psi$.
 
 \begin{lemma}
     We can derive the following: 
@@ -312,11 +256,14 @@ is at most $2^{Cl(\phi)}$ large. For an atom $C$ we denote $\hat{C} = \bigwedge_
         
                 \[
         \begin{array}{rll} 
-                &  \vdash \bigvee_{A \in \mathcal{C}} \hat{A} \\
-                &  \vdash \Box \bigvee_{A \in \mathcal{C}} \hat{A} \\
-                &  \vdash \Box X \bigvee_{A \in \mathcal{C}} \hat{A} \\
-                &  \vdash \hat{C} \rightarrow X (\bigvee_{A \in \mathcal{C}} \hat{A}) 
-                &  \text{$\Box \phi \rightarrow (\psi \rightarrow \phi)$ is a tautology}
+                &  \vdash \bigvee_{A \in \mathcal{C}} \hat{A} 
+                & \text{Lemma 6}\\
+                &  \vdash \Box \bigvee_{A \in \mathcal{C}} \hat{A} 
+                & \text{$\Box$-necessitation}\\
+                &  \vdash \Box \bigcirc \bigvee_{A \in \mathcal{C}} \hat{A} 
+                & \text{F4}\\
+                &  \vdash \hat{C} \rightarrow \bigcirc (\bigvee_{A \in \mathcal{C}} \hat{A}) 
+                &  \text{F0 + T2}
 
 
         \end{array}
@@ -327,69 +274,77 @@ is at most $2^{Cl(\phi)}$ large. For an atom $C$ we denote $\hat{C} = \bigwedge_
 \end{lemma}
 
 \begin{lemma}
-    Let $C,D$ be some atoms such that $(C, D) \notin R_x$. Then
+    Let $C,D$ be some global atoms such that $(C, D) \notin R_G$. Then
     \[
-        \vdash \hat{C} \rightarrow X \neg \hat{D}
+        \vdash \hat{C} \rightarrow \bigcirc \neg \hat{D}
     \]
 
     \begin{proof}
-        There are different reasons for $(C, D) \notin R_x$. First, there is a formula $X \psi \in Cl(\phi)$ s.t.
-        $X \psi \in C$ and $\psi \notin D$, i.e., $\neg \psi \in D$.
+        There are different reasons for $(C, D) \notin R_G$. First, there is a formula $\bigcirc \psi \in Cl(\varphi)^+$ s.t.
+        $\bigcirc \psi \in C$ and $\psi \notin D$, i.e., $\neg \psi \in D$.
 
         \[
             \begin{array}{rll} 
-                    &  \vdash \hat{C} \rightarrow X \psi \\
+                    &  \vdash \hat{C} \rightarrow \bigcirc \psi \\
                     &  \vdash  \psi \rightarrow \neg \neg \psi \\
-                    &  \vdash X \psi \rightarrow X \, \neg \neg \psi 
-                    &  \text{X is monotonic + 2 } \\
-                    &  \vdash \hat{C} \rightarrow X \neg \neg \psi \\
+                    &  \vdash \bigcirc \psi \rightarrow \bigcirc \, \neg \neg \psi 
+                    &  \text{$\bigcirc$-necessitation + F2 } \\
+                    &  \vdash \hat{C} \rightarrow \bigcirc \neg \neg \psi 
+                    &  \text{TRNS} \\
                     &  \vdash \hat{D} \rightarrow \neg \psi \\
                     &  \vdash \neg \neg \psi \rightarrow \neg \hat{D} \\
-                    &  \vdash X \, \neg \neg \psi \rightarrow X \neg \hat{D} \\
-                    &  \hat{C} \rightarrow X \neg \hat{D}
+                    &  \vdash \bigcirc  \, \neg \neg \psi \rightarrow \bigcirc \neg \hat{D} \\
+                    &  \hat{C} \rightarrow \bigcirc \neg \hat{D} 
+                    & \text{TRNS} 
 
 
 
             \end{array}
         \]
 
-        Second case is $X \psi \notin A$ i.e., $\neg X \in C$ but $\psi \in D$.
+        Second case is $\bigcirc \psi \notin C$ i.e., $\neg \bigcirc \psi \in C$ but $\psi \in D$.
 
                 \[
             \begin{array}{rll} 
-                    &  \vdash \hat{C} \rightarrow \neg X \psi \\
-                    &  \vdash  X \psi \leftrightarrow \neg X \psi \\
-                    &  \vdash \neg X \psi \rightarrow X \, \neg \psi \\
-                    &  \vdash \hat{C} \rightarrow X \neg \psi \\
+                    &  \vdash \hat{C} \rightarrow \neg \bigcirc \psi \\
+                    &  \vdash  \bigcirc \neg \psi \leftrightarrow \neg \bigcirc \psi
+                    &  \text{F1} \\
+                    &  \vdash \neg \bigcirc \psi \rightarrow \bigcirc \, \neg \psi \\
+                    &  \vdash \hat{C} \rightarrow \bigcirc \neg \psi 
+                    &  \text{TRNS}\\
                     &  \vdash \hat{D} \rightarrow \psi \\
                     &  \vdash \neg \psi \rightarrow \neg \hat{D } \\
-                    &  \vdash X \,\neg \psi \rightarrow X \neg \hat{D} \\
-                    &  \hat{C} \rightarrow X \neg \hat{D}
+                    &  \vdash \bigcirc \,\neg \psi \rightarrow \bigcirc \neg \hat{D} \\
+                    &  \hat{C} \rightarrow \bigcirc  \neg \hat{D}
 
 
             \end{array}
         \]
 
-        Third, there is a formula $\psi_1 U \psi_2$ s.t. $\psi_1 U \psi_2, \neg \psi_2 \in A$ and $\neg(\psi_1 U \psi_2) \in B$
+        Third, there is a formula $\psi_1 U \psi_2$ s.t. $\psi_1 U \psi_2, \neg \psi_2 \in C$ and $\neg(\psi_1 U \psi_2) \in D$
 
                         \[
             \begin{array}{rll} 
                     &  \vdash \hat{C} \rightarrow (\psi_1 U \psi_2 \land \neg \psi_2) \\
-                    &  \vdash  \psi_1 U \psi_2 \leftrightarrow \psi_2 \lor (\psi_1 \land X(\psi_1 U \psi_2)) \\
-                    &  \vdash \hat{C} \rightarrow X (\psi_1 U \psi_2) \\
+                    &  \vdash  \psi_1 U \psi_2 \leftrightarrow \psi_2 \lor (\psi_1 \land \bigcirc(\psi_1 U \psi_2)) 
+                    &  \text{F6}\\
+                    &  \vdash \hat{C} \rightarrow \bigcirc (\psi_1 U \psi_2) \\
                     &  \vdash \hat{D} \rightarrow \neg (\psi_1 U \psi_2) \\
-                    &  \vdash \neg \neg (\psi_1 U \psi_2) \rightarrow \neg \hat{B} \\
+                    &  \vdash \neg \neg (\psi_1 U \psi_2) \rightarrow \neg \hat{D} \\
                     &  \vdash \psi_1 U \psi_2 \rightarrow \neg \neg (\psi_1 U \psi_2) \\
-                    &  \vdash \psi_1 U \psi_2 \rightarrow X \neg \hat{D} \\
-                    &  X (\psi_1 U \psi_2) \rightarrow X \neg \hat{D} \\
-                    &  \hat{C} \rightarrow X \neg \hat{D}
+                    &  \vdash \psi_1 U \psi_2 \rightarrow \neg \hat{D} 
+                    &  \text{TRNS}\\
+                    &  \vdash \bigcirc (\psi_1 U \psi_2) \rightarrow \bigcirc \neg \hat{D} \\
+                    &  \vdash \hat{C} \rightarrow \bigcirc  \neg \hat{D}
+                    &  \text{TRNS}
 
 
             \end{array}
         \]
 
         Last, we have $\psi_1 U \psi_2 \in D$, $\psi_1 \in C$ and $\psi_1 U \psi_2 \notin C$, i.e., $\neg(\psi_1 U \psi_2) \in C$.
-        From unraveling $\vdash \neg(\psi_1 U \psi_2) \rightarrow (\neg \psi_1 \lor \neg \, X(\psi_1 U \psi_2))$. Since $\vdash \hat{C} \rightarrow \neg X(\psi_1 U \psi_2)$
+        From unraveling $\vdash \neg(\psi_1 U \psi_2) \rightarrow (\neg \psi_1 \lor \neg \, \bigcirc (\psi_1 U \psi_2))$. Since $\vdash \hat{C} \rightarrow \neg \bigcirc (\psi_1 U \psi_2)$,
+        this implies $\vdash \hat{C} \rightarrow \bigcirc \hat{D}$.
     \end{proof}
 \end{lemma}
 
@@ -405,9 +360,9 @@ is at most $2^{Cl(\phi)}$ large. For an atom $C$ we denote $\hat{C} = \bigwedge_
         \[
             \begin{array}{rll}
                 & \vdash \hat{C} \rightarrow \, \bigcirc (\bigvee_{D \in S} \hat{D} \lor \bigvee_{D \in \bar{S}} \hat{D})
-                &\text{Lemma 11} \\
+                &\text{Lemma 6} \\
                 & \vdash \hat{C} \rightarrow \bigwedge_{D \in \bar{S}} \bigcirc \, \neg \hat{D} 
-                &\text{Lemma 12} \\
+                &\text{Lemma 8} \\
                 & \vdash \hat{C} \rightarrow \bigcirc (\bigwedge_{D \in \bar{S}} \, \neg \hat{D}) 
                 & \text{$\bigcirc (\phi \land \psi) \leftrightarrow \bigcirc \phi \land \bigcirc \psi$} \\
                 & \vdash \hat{C} \rightarrow  \, \bigcirc (\bigvee_{D \in S} \hat{D} \lor \bigvee_{D \in \bar{S}} \hat{D}) \land
@@ -439,9 +394,14 @@ is at most $2^{Cl(\phi)}$ large. For an atom $C$ we denote $\hat{C} = \bigwedge_
             &\text{Propositional logic} \\
             & \vdash \zeta \rightarrow \bigcirc \zeta 
             &\text{*} \\
+            &\vdash \Box (\zeta \rightarrow \bigcirc \zeta)
+            &\text{$\Box$-necessitation} \\
+            &\vdash \Box (\zeta \rightarrow \Box \zeta) 
+            &\text{F5} \\
             & \vdash \zeta \rightarrow \Box \zeta 
-            &\text{Induction axiom} \\
+            &\text{F0} \\
             &\vdash \zeta \rightarrow \Box \neg \psi_2
+            &\text{TRNS}
         \end{array}
     \]
 
@@ -458,7 +418,7 @@ is at most $2^{Cl(\phi)}$ large. For an atom $C$ we denote $\hat{C} = \bigwedge_
             &\vdash \bigcirc (\bigvee_{D \in \mathcal{C}, (C,D) \in R_x, \neg \psi_2 \in D} \hat{D}) \rightarrow \bigcirc(\bigvee_{E \in \mathcal{C}, \, (G_i,E) \in R_x^*,\neg \psi_2 \in E} \hat{E})
             &\text{$\bigcirc$ monotonocity} \\
             &\vdash \hat{C} \rightarrow \bigcirc (\bigvee_{D \in \mathcal{C}, (C,D) \in R_x, \neg \psi_2 \in D} \hat{D}) 
-            &\text{Lemma 13 + }\ \neg \psi_2 \in D \\
+            &\text{Lemma 7 + }\ \neg \psi_2 \in D \\
             &\vdash \hat{C} \rightarrow \bigcirc(\bigvee_{E \in \mathcal{C}, \, (G_i,E) \in R_x^*,\neg \psi_2 \in E} \hat{E}) \\
             &\vdash \bigvee_{E \in \mathcal{C}, (G_i,E) \in R_x^*, \neg \psi_2 \in E} \hat{E} \rightarrow \bigcirc(\bigvee_{E \in \mathcal{C}, \, (G_i,E) \in R_x^*,\neg \psi_2 \in E} \hat{E}) 
             &\text{C was chosen arbitrary}
@@ -470,8 +430,8 @@ is at most $2^{Cl(\phi)}$ large. For an atom $C$ we denote $\hat{C} = \bigwedge_
 
 
 \begin{definition}
-    Let $G_i$ be some global atom. We say an atom A (that is in $T_a) $ is $G_i$-allowed if for any $\psi \in 
-    Bool(Cl(\phi))$ we have: $G_i \vdash [a] \psi $  then $A_i \vdash \psi$. \newline \newline Note: That definition it is equivalent to 
+    Let $G_i$ be some global atom. We say a local atom $A_i$ (that is in $T_a) $ is $G_i$-allowed if for any $\psi \in 
+    Bool(Cl(\varphi))$ we have: $G_i \vdash [a] \psi $  then $A_i \vdash \psi$. \newline \newline Note: That definition it is equivalent to 
     $A$ is $G_i$-allowed iff $G_i \vdash \langle a \rangle A$. 
     \begin{proof}
         $\implies$: Assume $G_i \vdash [a] \neg \hat{A}$. By allowedness, this would mean $A \vdash \neg \hat{A}$. Hence $G_i \vdash \neg [a] \neg \hat{A_i}$ which is the same as 
@@ -518,7 +478,7 @@ is at most $2^{Cl(\phi)}$ large. For an atom $C$ we denote $\hat{C} = \bigwedge_
 \end{lemma}
 
 \begin{lemma}
-    Assume some local atom $A_i$ that is $G_i$-allowed with $i > 0$. Then there exists some $A_{i-1}$ that is $G_{i-1}$-allowed and $A_{i-1} R_x A_i$
+    Assume some local atom $A_i$ that is $G_i$-allowed and $G_{i-1}R_G G_i$ with $i > 0$. Then there exists some $A_{i-1}$ that is $G_{i-1}$-allowed with $A_{i-1} R_L A_i$
 
     \begin{proof}
         Let $A_{i-1}' = \{\psi \in Cl(\varphi) \mid [a]\psi \in G_{i-1}\} \cup \{X \psi \mid \psi \in A_i\} \cup \{\neg X \psi \mid \neg \psi \in A_i\}$. Now let $\Gamma_{i-1} = A_{i-1}'  \cup \{\psi \in Bool(Cl(\varphi)) \mid G_{i-1} \vdash [a] \psi\}$ an extension.
@@ -532,23 +492,31 @@ is at most $2^{Cl(\phi)}$ large. For an atom $C$ we denote $\hat{C} = \bigwedge_
             &\text{Assumption} \\
             & \vdash \psi \rightarrow \neg (\bigcirc \chi_1 \land ... \land \bigcirc \chi_n) \\
             & \vdash \psi\rightarrow \neg \bigcirc \chi \\
-            & \vdash \psi \rightarrow \bigcirc \neg \chi \\
-            & \vdash [a](\psi \rightarrow \bigcirc \neg \chi) \\
-            & \vdash [a] \psi \rightarrow [a] \bigcirc \neg \chi \\
-            & \vdash [a] \psi \rightarrow \bigcirc [a] \neg \chi \\
+            & \vdash \psi \rightarrow \bigcirc \neg \chi 
+            &\text{TRNS + F1} \\
+            & \vdash [a](\psi \rightarrow \bigcirc \neg \chi) 
+            &\text{[a]-necessitation}\\
+            & \vdash [a] \psi \rightarrow [a] \bigcirc \neg \chi 
+            & \text{S4}  \\
+            & \vdash [a] \psi \rightarrow \bigcirc [a] \neg \chi 
+            & \text{TRNS + S3} \\
             & \vdash [a] \psi \rightarrow \bigcirc [a] \neg \hat{A_i} 
             & \text {$\neg \chi \rightarrow \neg \hat{A_i}$} \\
+            G_{i-1} &\vdash [a] \psi 
+            &\text{TRNS + T2}\\
             G_{i-1} &\vdash \bigcirc [a] \neg \hat{A_i} \\
-            G_{i}  &\vdash [a] \neg \hat{A_i} \\
-            A_i &\vdash \neg \hat{A_i}
+            G_{i}  &\vdash [a] \neg \hat{A_i} 
+            &\text{$\bigcirc[a] \neg A_i \in Cl(\varphi)^+ + G_{i-1}R_G G_i$} \\
+            A_i &\vdash \neg \hat{A_i} 
+            &\text{$A_i$ is $G_i$-allowed}
         \end{array}
         \]
         
         By Lindenbaum, we extend $\Gamma_{i-1}$ to an maximal consistent set say $\Gamma_{i-1}'$. Then our local atom $A_{i-1}$ is defined as 
-        $A_{i-1} = \Gamma_{i-1}' \cap Cl(\varphi)$. Next we show $A_{i-1} R_L A_i$. The $\bigcirc \psi \in Cl(\varphi)$ is obvious. Assume $\psi_1 U \psi_2 \in A_{i-1}$. By the unraveling of until, we have
+        $A_{i-1} = \Gamma_{i-1}' \cap Cl(\varphi)$. Next we show $A_{i-1} R_L A_i$. The $\bigcirc \psi \in Cl(\varphi)$ case is obvious. Assume $\psi_1 U \psi_2 \in A_{i-1}$. By the unraveling of until, we have
         $A_{i-1} \vdash \psi_1 \land \bigcirc (\psi_1 U \psi_2)$. Because $\psi_1 U \psi_2 \in Cl(\varphi)$, it must be the case that $\psi_1 U \psi_2 \in A_i$. Last, if $\psi_1 U \psi_2 \in A_{i}$ and $\psi_1 \in A_{i-1}$, then
         by the fact that $\bigcirc \psi_1 U \psi_2  \in Cl(\varphi)$, it follows $\bigcirc \psi_1 U \psi_2 \in A_{i-1}$. Hence $\psi_1 U \psi_2 \in A_{i-1}$. \newline 
-        $A_{i-1}$ is also $G_{i-1}$-allowed. Assume $G_{i-1} \vdash \psi \in Bool(Cl(\varphi))$. Assume, $A_{i-1} \nvdash \psi$. That means $A_{i-1} \vdash \neg \psi$. But $A_{i-1} \subseteq \Gamma_{i-1}'$, so $\Gamma_{i-1} \vdash \neg \psi$.
+        $A_{i-1}$ is also $G_{i-1}$-allowed. Assume $G_{i-1} \vdash \psi \in Bool(Cl(\varphi))$. Assume, $A_{i-1} \nvdash \psi$. That means $A_{i-1} \vdash \neg \psi$ by Boolean Completeness. But $A_{i-1} \subseteq \Gamma_{i-1}'$, so $\Gamma_{i-1} \vdash \neg \psi$.
         But also, $\psi \in \Gamma_{i-1}$ and $\Gamma_{i-1} \subseteq \Gamma_{i-1}'$. So $\Gamma_{i-1}' \vdash \psi$ and $\Gamma_{i-1}' \vdash \neg \psi$. Hence, a contradiction.
 
     \end{proof}
@@ -635,22 +603,28 @@ is at most $2^{Cl(\phi)}$ large. For an atom $C$ we denote $\hat{C} = \bigwedge_
 \end{definition}
 
 \begin{lemma}
-    Assume some allowed path $A_0A_1...$ in $T_a$ w.r.t. $G_0G_1...$. Then $\forall a,b \, \forall A_i$: $\langle b \rangle \psi \in A_i \iff \langle b \rangle \psi \in G_i$. 
+    Let \(a,b\) be arbitrary agents, \(G_i\) a global atom, and \(A_i\) a local atom that is \(G_i\)-allowed with respect to \(a\). Then, for every \(\langle b\rangle\psi\in Cl(\varphi)\) 
+    \[\langle b \rangle \psi \in A_i \iff \langle b \rangle \psi \in G_i \] 
     \begin{proof}
         
         Assume $\langle b \rangle \psi \in G_i$.
         \[
                 \begin{array}{rll} 
-                &  \vdash& \langle a \rangle \langle b \rangle \psi \rightarrow \langle b \rangle \psi \\
-                &  \vdash &[a](\langle a \rangle \langle b \rangle \psi \rightarrow \langle b \rangle \psi) \\
-                &  \vdash &[a] \langle a \rangle \langle b \rangle \psi \rightarrow [a] \langle b \rangle \psi \\
-                G_i &\vdash& \langle a \rangle \langle b \rangle \psi \\
-                G_i &\vdash & [a] \langle a \rangle \langle b \rangle \psi \\
-                G_i &\vdash& [a] \langle b \rangle \psi
+                &  \vdash \langle a \rangle \langle b \rangle \psi \rightarrow \langle b \rangle \psi
+                &  \text{S2} \\
+                &  \vdash [a](\langle a \rangle \langle b \rangle \psi \rightarrow \langle b \rangle \psi) 
+                &  \text{[a]-necessitation}\\
+                &  \vdash [a] \langle a \rangle \langle b \rangle \psi \rightarrow [a] \langle b \rangle \psi 
+                &  \text{S4}\\
+                G_i &\vdash \langle a \rangle \langle b \rangle \psi 
+                & \text{S2}\\
+                G_i &\vdash  [a] \langle a \rangle \langle b \rangle \psi
+                & \text{S0} \\
+                G_i &\vdash [a] \langle b \rangle \psi
 
         \end{array}
         \]
-        
+         
         
         By the allowed definition we conclude $A_i \vdash \langle b \rangle \psi$ and hence $\langle b \rangle \psi \in A_i$.
         Conversly, assume $\langle b \rangle \psi \in A_i$ and $\neg \langle b \rangle \psi \in G_i$.
